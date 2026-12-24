@@ -52,14 +52,22 @@ const ogImage = image ? new URL(image, Astro.site ?? Astro.url.origin).toString(
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7103672049879516" crossorigin="anonymous"></script>
 
     <!-- Google Analytics 4 (marketing site) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-5FS3SKCH55"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-5FS3SKCH55', {
-        linker: { domains: ['thefantasticleagues.com', 'app.thefantasticleagues.com'] }
-      });
+      // Production hosts only, so `npm run dev`/`preview` on localhost never reports
+      // to GA. Keep in step with client/src/lib/gaHosts.ts in the app repo.
+      var GA_PRODUCTION_HOSTS = ['thefantasticleagues.com', 'www.thefantasticleagues.com', 'app.thefantasticleagues.com'];
+      if (GA_PRODUCTION_HOSTS.indexOf(location.hostname.toLowerCase()) !== -1) {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-5FS3SKCH55';
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        gtag('config', 'G-5FS3SKCH55', {
+          linker: { domains: ['thefantasticleagues.com', 'app.thefantasticleagues.com'] }
+        });
+      }
     </script>
 
     <!--
